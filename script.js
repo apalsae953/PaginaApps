@@ -1,5 +1,5 @@
-/* Snoker Studios: barra por capítulos, buscador «Te toca», catálogo,
-   pasos de instalación, sorteo de apps y diálogo para pasar al móvil. */
+/* Snoker Studios: barra por capítulos, buscador por tecnología, proyectos con
+   pantalla fija, sprites del arte y diálogo para abrir una app en el móvil. */
 (() => {
     'use strict';
 
@@ -13,54 +13,51 @@
     const ua = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     const isAndroid = /Android/i.test(ua);
-    const platform = isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
-    root.dataset.platform = platform;
+    root.dataset.platform = isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
 
     const year = $('#year');
     if (year) year.textContent = String(new Date().getFullYear());
 
-    /* ---------- Datos de las apps (salen del HTML) ---------- */
+    /* ---------- Palabras que encuentran cada proyecto: tecnologías y temas ---------- */
+    const SW = ['pwa', 'service worker', 'service workers', 'service', 'worker', 'workers', 'offline', 'sin conexion'];
     const KEYS = {
-        monet: ['gastos', 'gasto', 'ingresos', 'ingreso', 'dinero', 'cuentas', 'cuenta', 'presupuesto', 'ahorro', 'ahorrar',
-            'finanzas', 'euros', 'banco', 'nomina', 'sueldo', 'bolsas', 'bolsa', 'metas', 'mes', 'limite', 'limites',
-            'hacer las cuentas', 'control de gastos', 'gastar menos'],
-        remindly: ['recordar', 'recordatorio', 'recordatorios', 'acordarme', 'acordarte', 'acordarse', 'aviso', 'avisos',
-            'alarma', 'pastilla', 'pastillas', 'medicina', 'cita', 'citas', 'calendario', 'agenda', 'tarea', 'tareas',
-            'cumpleanos', 'olvidar', 'olvido', 'apuntar', 'basura', 'agua', 'regar', 'que no se me olvide'],
-        tetoca: ['sorteo', 'sorteos', 'sortear', 'amigo invisible', 'invisible', 'regalo', 'regalos', 'equipos', 'repartir',
-            'ruleta', 'azar', 'suerte', 'premio', 'premios', 'rifa', 'turno', 'quien paga', 'elegir', 'aleatorio',
-            'hacer equipos', 'echar a suertes'],
-        torino: ['pdf', 'pdfs', 'word', 'docx', 'documento', 'documentos', 'comprimir', 'imagen', 'imagenes', 'foto', 'fotos',
-            'unir', 'juntar', 'audio', 'video', 'videos', 'mp3', 'convertir', 'archivo', 'archivos', 'pasar a pdf'],
-        furgolero: ['futbol', 'mundial', 'mundiales', 'draft', 'liga', 'premier', 'sobres', 'partido', 'partidos', 'simular',
-            'simulador', 'torneo', 'jugadores', 'alineacion', 'fifa', 'gol', 'goles', 'seleccion', 'equipo de futbol',
-            'copa del rey', 'champions'],
-        dnd: ['rol', 'dnd', 'd&d', 'dragones', 'mazmorras', 'personaje', 'personajes', 'ficha', 'fichas', 'master',
-            'dungeon', 'bestiario', 'campana', 'dados', 'partida de rol', 'monstruos', 'dragones y mazmorras'],
-        nuztracker: ['pokemon', 'nuzlocke', 'nuzlockes', 'pokedex', 'captura', 'capturas', 'encuentro', 'encuentros',
-            'entrenador', 'locke', 'lockes', 'muertes', 'bajas', 'reto pokemon', 'equipo pokemon'],
-        nutriplan: ['comida', 'comidas', 'comer', 'menu', 'menus', 'dieta', 'dietas', 'receta', 'recetas', 'compra',
-            'cocinar', 'cena', 'cenas', 'almuerzo', 'familia', 'supermercado', 'semana', 'nutricion', 'plato', 'platos',
-            'lista de la compra', 'menu de la semana', 'que comemos', 'que comer'],
-        arbitrajes: ['arbitro', 'arbitros', 'arbitraje', 'arbitrajes', 'arbitrar', 'designacion', 'designaciones', 'pitar',
-            'pito', 'cobrar', 'cobrado', 'cobros', 'pendiente', 'temporada', 'federacion', 'colegiado', 'me deben',
-            'partido', 'partidos', 'partidos que arbitro', 'partidos arbitrados'],
-        arte: ['pixel', 'pixeles', 'pixel art', 'arte', 'sprite', 'sprites', 'tileset', 'tilesets', 'dibujo', 'dibujos',
-            'ilustracion', 'escenario', 'escenarios', 'videojuego', 'videojuegos', 'encargo', 'encargos', 'galeria', '2d',
-            '3d', 'retro', 'arte para mi juego'],
+        monet: ['react', 'vite', 'react router', 'router', 'capacitor', 'android', 'apk', 'javascript', ...SW,
+            'finanzas', 'gastos', 'ingresos', 'presupuesto', 'presupuestos', 'dinero', 'ahorro', 'cuentas', 'graficos'],
+        nuztracker: ['react', 'vite', 'laravel', 'php', 'sanctum', 'api', 'rest', 'backend', 'docker', 'capacitor',
+            'android', 'apk', 'excel', 'xlsx', 'full stack', 'fullstack', 'autenticacion', 'login', 'migraciones',
+            'javascript', 'pokemon', 'nuzlocke'],
+        nutriplan: ['javascript', 'vanilla', 'sin framework', 'python', 'sqlite', 'sql', 'servidor', 'backend', 'api',
+            'sincronizacion', 'tiempo real', 'concurrencia', 'base de datos', ...SW, 'comidas', 'recetas', 'compra',
+            'dieta', 'familia'],
+        arbitrajes: ['react', 'vite', 'tailwind', 'pdf', 'pdfjs', 'pdf js', 'vitest', 'tests', 'test', 'testing',
+            'firebase', 'csv', 'json', 'excel', 'javascript', ...SW, 'arbitro', 'arbitros', 'futbol'],
+        remindly: ['react', 'vite', 'notificaciones', 'notificacion', 'notifications', 'push', 'lenguaje natural',
+            'javascript', ...SW, 'recordatorios', 'calendario', 'agenda'],
+        dnd: ['react', 'vite', 'tailwind', 'supabase', 'postgresql', 'postgres', 'sql', 'base de datos', 'backend',
+            'autenticacion', 'login', 'javascript', 'rol', 'dnd', 'dragones'],
+        furgolero: ['react', 'vite', 'tailwind', 'capacitor', 'android', 'apk', 'vercel', 'serverless', 'functions',
+            'api', 'javascript', 'futbol', 'juego', 'juegos'],
+        torino: ['javascript', 'vanilla', 'sin framework', 'webassembly', 'wasm', 'ffmpeg', 'pdf', 'word', 'imagenes',
+            'audio', 'video', 'archivos'],
+        tetoca: ['javascript', 'vanilla', 'sin framework', 'html', 'css', 'cifrado', 'crypto', 'criptografia', 'qr',
+            'sorteos'],
+        arte: ['node', 'nodejs', 'express', 'vercel', 'blob', 'vercel blob', 'sharp', 'multer', 'backend', 'api',
+            'panel', 'admin', 'javascript', 'pixel', 'pixel art', 'arte', 'sprites', 'dibujo', 'videojuegos'],
     };
 
     const CAPTIONS = {
+        monet: 'Monet, resumen del mes con datos de ejemplo.',
+        nuztracker: 'NuzTracker, portada con las reglas básicas.',
         nutriplan: 'NutriPlan, el plan de comidas de la familia.',
         arbitrajes: 'Mis Arbitrajes, el resumen de la temporada 2026/27.',
-        monet: 'Monet, resumen del mes con datos de ejemplo.',
         remindly: 'Remindly, la vista de hoy con plantillas rápidas.',
-        tetoca: 'TeToca, inicio con sus herramientas.',
-        torino: 'Torino Tools, conversor de Word a PDF.',
-        furgolero: 'Furgolero, elección de competición.',
         dnd: 'D&D Manager, tus personajes en modo local.',
-        nuztracker: 'NuzTracker, portada con las reglas básicas.',
+        furgolero: 'Furgolero, elección de competición.',
+        torino: 'Torino Tools, conversor de Word a PDF.',
+        tetoca: 'TeToca, inicio con sus herramientas.',
     };
+
+    const text = (node) => (node ? node.textContent.replace(/\s+/g, ' ').trim() : '');
 
     const apps = $$('.app').map((el) => ({
         id: el.id,
@@ -68,13 +65,15 @@
         name: el.dataset.name,
         web: el.dataset.web,
         apk: el.dataset.apk || '',
-        meta: $('.app-meta', el).textContent.trim(),
-        desc: $('.app-desc', el).textContent.replace(/\s+/g, ' ').trim(),
+        repo: el.dataset.repo || '',
+        meta: text($('.app-meta', el)),
+        desc: text($('.app-desc', el)),
+        stack: text($('.app-stack', el)),
         shot: `assets/images/apps/${el.dataset.app}.jpg`,
     }));
     const byId = Object.fromEntries(apps.map((a) => [a.id, a]));
 
-    // Snoker Art no es una app, pero el buscador también lleva a su sección.
+    // Snoker Art no es una de las nueve apps, pero el buscador también lleva a su sección.
     const artSection = $('#arte');
     const searchable = artSection ? [...apps, {
         id: 'arte',
@@ -82,8 +81,10 @@
         name: 'Snoker Art',
         web: 'https://snokerart.vercel.app/',
         apk: '',
-        meta: 'Pixel art · Web',
-        desc: $('.art-text p', artSection).textContent.replace(/\s+/g, ' ').trim(),
+        repo: 'https://github.com/apalsae953/SnokerArt',
+        meta: 'Galería de pixel art · Web · noviembre de 2026',
+        desc: text($('.art-text p', artSection)),
+        stack: 'Node · Express · Vercel Blob · sharp',
         shot: 'assets/images/art/nivel-de-los-espectros.png',
         art: true,
     }] : apps;
@@ -134,62 +135,39 @@
         if (bar.classList.contains('is-open') && !bar.contains(e.target)) setMenu(false);
     });
 
-    /* ---------- Portada: la ventana del titular pasa por todas las apps ---------- */
-    const heroTitle = $('#hero-title');
-    const slotLists = $$('.slot', heroTitle).map((s) => $$('img', s));
-    slotLists.flat().forEach((img) => { img.style.objectPosition = img.dataset.pos || '50% 20%'; });
-    let slotIndex = 0;
-    let slotTimer = null;
-
-    function showSlot(i) {
-        slotLists.forEach((list) => list.forEach((img, k) => img.classList.toggle('is-on', k === i)));
-    }
-
-    function startSlot() {
-        if (slotTimer || reduce.matches) return;
-        slotTimer = setInterval(() => {
-            slotIndex = (slotIndex + 1) % slotLists[0].length;
-            showSlot(slotIndex);
-        }, 1700);
-    }
-
-    function stopSlot() {
-        clearInterval(slotTimer);
-        slotTimer = null;
-    }
-
-    showSlot(0);
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => (entry.isIntersecting ? startSlot() : stopSlot()))
-            .observe(heroTitle);
-    } else {
-        startSlot();
-    }
-
-    /* ---------- Arte: los sprites del titular se turnan ---------- */
-    const artSlot = $('.art-slot');
-    if (artSlot) {
-        const sprites = $$('img', artSlot);
-        let spriteIndex = 0;
-        let spriteTimer = null;
-        const showSprite = (i) => sprites.forEach((img, k) => img.classList.toggle('is-on', k === i));
-        showSprite(0);
-        if (!reduce.matches && 'IntersectionObserver' in window) {
-            new IntersectionObserver(([entry]) => {
-                if (entry.isIntersecting && !spriteTimer) {
-                    spriteTimer = setInterval(() => {
-                        spriteIndex = (spriteIndex + 1) % sprites.length;
-                        showSprite(spriteIndex);
-                    }, 1300);
-                } else if (!entry.isIntersecting) {
-                    clearInterval(spriteTimer);
-                    spriteTimer = null;
-                }
-            }).observe(artSlot);
+    /* ---------- Una ventana que va pasando imágenes mientras está a la vista ---------- */
+    function rotate(watch, lists, every) {
+        let index = 0;
+        let timer = null;
+        const show = (i) => lists.forEach((list) => list.forEach((img, k) => img.classList.toggle('is-on', k === i)));
+        show(0);
+        if (reduce.matches || !lists[0] || lists[0].length < 2) return;
+        const start = () => {
+            if (timer) return;
+            timer = setInterval(() => {
+                index = (index + 1) % lists[0].length;
+                show(index);
+            }, every);
+        };
+        const stop = () => { clearInterval(timer); timer = null; };
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(watch);
+        } else {
+            start();
         }
     }
 
-    /* ---------- Catálogo: la app del centro de la pantalla manda ---------- */
+    // Portada: las nueve apps dentro del titular
+    const heroTitle = $('#hero-title');
+    const heroLists = $$('.slot', heroTitle).map((s) => $$('img', s));
+    heroLists.flat().forEach((img) => { img.style.objectPosition = img.dataset.pos || '50% 20%'; });
+    rotate(heroTitle, heroLists, 1700);
+
+    // Arte: los sprites del titular se turnan
+    const artSlot = $('.art-slot');
+    if (artSlot) rotate(artSlot, [$$('img', artSlot)], 1300);
+
+    /* ---------- Proyectos: el del centro de la pantalla manda ---------- */
     const frameImgs = $$('.frame-pics img');
     const frameCap = $('#frame-cap');
     let activeId = apps[0] && apps[0].id;
@@ -236,114 +214,108 @@
 
     if (byId[location.hash.slice(1)]) activate(location.hash.slice(1));
 
-    /* ---------- Buscador «Te toca ___» ---------- */
+    /* ---------- Buscador «Experiencia con ___» ---------- */
     const STOP = new Set(['para', 'con', 'las', 'los', 'del', 'una', 'uno', 'unos', 'unas', 'que', 'por', 'mis', 'tus',
-        'hacer', 'quiero', 'necesito', 'como', 'mas', 'algo', 'este', 'esta', 'cosa', 'cosas', 'app', 'apps', 'mio', 'mia']);
+        'como', 'mas', 'algo', 'este', 'esta', 'app', 'apps', 'experiencia', 'usar', 'uso', 'sabe', 'sabes', 'hecho']);
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
         .replace(/[^a-z0-9& ]+/g, ' ').replace(/\s+/g, ' ').trim();
     const NKEYS = Object.fromEntries(Object.entries(KEYS).map(([id, list]) => [id, list.map(norm)]));
 
+    // Ordena por cuántas palabras de la búsqueda cumple cada proyecto; si alguno las cumple
+    // todas o varias, se quedan solo esos (buscar «react y capacitor» no devuelve todo React).
     function search(q) {
         const nq = norm(q);
         if (!nq) return [];
-        const tokens = nq.split(' ').filter((t) => t.length >= 3 && !STOP.has(t));
-        return searchable.map((a) => {
+        const tokens = [...new Set(nq.split(' ').filter((t) => t.length >= 2 && !STOP.has(t) && t !== 'y'))];
+        if (!tokens.length) return [];
+        const ranked = searchable.map((a) => {
+            const hit = new Set();
             let score = 0;
             for (const k of NKEYS[a.id] || []) {
                 if (k.includes(' ')) {
-                    if (` ${nq} `.includes(` ${k} `)) score += 3;
+                    if (` ${nq} `.includes(` ${k} `)) { score += 3; k.split(' ').forEach((w) => hit.add(w)); }
                     continue;
                 }
                 for (const t of tokens) {
-                    if (t === k) score += 2;
-                    else if (t.length >= 4 && k.length >= 4 && (k.startsWith(t) || t.startsWith(k))) score += 1;
+                    if (t === k) { score += 2; hit.add(t); } else if (t.length >= 4 && k.length >= 4 && (k.startsWith(t) || t.startsWith(k))) { score += 1; hit.add(t); }
                 }
             }
-            if (norm(a.name).split(' ').some((w) => tokens.includes(w))) score += 4;
-            return { a, score };
-        }).filter((r) => r.score > 0).sort((x, y) => y.score - x.score).slice(0, 3).map((r) => r.a);
+            for (const w of norm(a.name).split(' ')) if (tokens.includes(w)) { score += 4; hit.add(w); }
+            const matched = tokens.filter((t) => hit.has(t)).length;
+            return { a, score, matched };
+        }).filter((r) => r.score > 0);
+        const best = Math.max(0, ...ranked.map((r) => r.matched));
+        return ranked.filter((r) => best < 2 || r.matched === best)
+            .sort((x, y) => y.matched - x.matched || y.score - x.score)
+            .map((r) => r.a);
     }
 
     const input = $('#finder-input');
     const answer = $('#finder-answer');
-
-    function hitRow(a, lead) {
-        const row = document.createElement('a');
-        row.className = 'hit';
-        row.href = `#${a.id}`;
-        const img = document.createElement('img');
-        img.src = a.shot;
-        img.alt = '';
-        img.width = 64;
-        img.height = 64;
-        if (a.art) img.className = 'is-art';
-        const text = document.createElement('div');
-        const name = document.createElement('p');
-        name.className = 'hit-name';
-        name.textContent = lead ? `${lead} ${a.name}` : a.name;
-        const why = document.createElement('p');
-        why.className = 'hit-why';
-        why.textContent = a.meta;
-        text.append(name, why);
-        const go = document.createElement('span');
-        go.className = 'hit-go';
-        go.textContent = a.art ? 'Ver el arte' : 'Ver ficha';
-        row.append(img, text, go);
-        return row;
-    }
-
-    const el = (tag, cls, text) => {
+    const el = (tag, cls, txt) => {
         const n = document.createElement(tag);
         if (cls) n.className = cls;
-        if (text) n.textContent = text;
+        if (txt) n.textContent = txt;
         return n;
     };
+    const link = (cls, txt, href, external) => {
+        const a = el('a', cls, txt);
+        a.href = href;
+        if (external) { a.target = '_blank'; a.rel = 'noopener'; }
+        return a;
+    };
 
-    // La primera coincidencia sale como una ficha pequeña, con sus botones.
-    function pickCard(a, lead) {
+    // La primera coincidencia sale como una ficha pequeña, con sus enlaces.
+    function pickCard(a) {
         const card = el('div', 'pick');
         const img = el('img', a.art ? 'pick-shot is-art' : 'pick-shot');
         img.src = a.shot;
         img.alt = '';
         const body = el('div', 'pick-body');
-        if (lead) body.append(el('p', 'pick-lead', lead));
-        body.append(el('p', 'pick-name', a.name), el('p', 'pick-meta', a.meta));
+        body.append(el('p', 'pick-name', a.name), el('p', 'pick-meta', a.stack));
         if (a.desc) body.append(el('p', 'pick-desc', a.desc));
         const actions = el('div', 'pick-actions');
-        const open = el('a', 'btn btn-solid', a.art ? 'Ver la galería' : 'Abrir en el navegador');
-        open.href = a.web;
-        open.target = '_blank';
-        open.rel = 'noopener';
-        actions.append(open);
-        if (a.apk) {
-            const apk = el('a', 'btn btn-tone', 'Descargar APK');
-            apk.href = a.apk;
-            apk.setAttribute('download', '');
-            actions.append(apk);
-        }
-        const more = el('a', 'btn btn-tone', a.art ? 'Ver el arte' : 'Ver ficha');
-        more.href = `#${a.id}`;
-        actions.append(more);
+        actions.append(link('btn btn-solid', a.art ? 'Ver la galería' : 'Abrir la app', a.web, true));
+        if (a.repo) actions.append(link('btn btn-tone', 'Código', a.repo, true));
+        actions.append(link('btn btn-tone', a.art ? 'Ver el arte' : 'Ver ficha', `#${a.id}`));
         body.append(actions);
         card.append(img, body);
         return card;
     }
 
-    function render(list, lead) {
+    function hitRow(a) {
+        const row = link('hit', '', `#${a.id}`);
+        const img = el('img', a.art ? 'is-art' : '');
+        img.src = a.shot;
+        img.alt = '';
+        img.width = 64;
+        img.height = 64;
+        const info = el('div');
+        info.append(el('p', 'hit-name', a.name), el('p', 'hit-why', a.stack));
+        row.append(img, info, el('span', 'hit-go', a.art ? 'Ver el arte' : 'Ver ficha'));
+        return row;
+    }
+
+    function render(list) {
         answer.textContent = '';
         if (!list.length) {
-            const p = el('p', 'finder-empty');
-            p.textContent = norm(input.value)
-                ? 'Eso no lo hace ninguna todavía. Prueba con otras palabras o mira las nueve aquí debajo.'
-                : 'Escribe lo que necesitas: sortear, pasar a PDF, apuntar gastos…';
-            answer.append(p);
+            answer.append(el('p', 'finder-empty', norm(input.value)
+                ? 'Ninguno de los nueve lo usa todavía. Prueba con otra tecnología o mira la tabla de stack.'
+                : 'Escribe una tecnología: React, Laravel, Supabase, Python…'));
             return;
         }
-        answer.append(pickCard(list[0], lead));
-        if (list.length > 1) {
+        const n = list.length;
+        answer.append(el('p', 'finder-count', n === 1 ? '1 proyecto' : `${n} proyectos`));
+        answer.append(pickCard(list[0]));
+        if (n > 1) {
             const wrap = el('div', 'hits also');
-            list.slice(1).forEach((a) => wrap.append(hitRow(a)));
+            list.slice(1, 6).forEach((a) => wrap.append(hitRow(a)));
             answer.append(wrap);
+        }
+        if (n > 6) {
+            const more = el('p', 'finder-more', `Y ${n - 6} más en la `);
+            more.append(link('', 'tabla de stack', '#stack'), '.');
+            answer.append(more);
         }
     }
 
@@ -355,110 +327,19 @@
     input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             e.preventDefault();
-            const first = $('.hit', answer);
+            const first = $('.pick-actions a[href^="#"]', answer);
             if (first) first.click();
         }
     });
-    render(search(input.value));
-
-    /* ---------- Que decida la suerte ---------- */
-    let lastLuck = '';
-
-    function draw() {
-        const pool = apps.filter((a) => a.id !== lastLuck);
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        lastLuck = pick.id;
-        return pick;
-    }
-
-    function shuffle(onTick, done) {
-        const pick = draw();
-        if (reduce.matches) { done(pick); return; }
-        let n = 0;
-        const ticks = 9;
-        const step = () => {
-            if (n >= ticks) { done(pick); return; }
-            onTick(apps[(Math.random() * apps.length) | 0]);
-            n += 1;
-            setTimeout(step, 45 + n * 12);
-        };
-        step();
-    }
-
-    $$('[data-luck]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const inFooter = btn.closest('.foot');
-            btn.disabled = true;
-            if (inFooter) {
-                const out = $('#foot-luck');
-                shuffle(
-                    (a) => { out.textContent = a.name; },
-                    (a) => {
-                        out.textContent = 'Te ha tocado ';
-                        const link = document.createElement('a');
-                        link.href = `#${a.id}`;
-                        link.textContent = a.name;
-                        out.append(link, '.');
-                        btn.disabled = false;
-                    },
-                );
-            } else {
-                input.value = '';
-                shuffle(
-                    (a) => render([a]),
-                    (a) => { render([a], 'Te ha tocado'); btn.disabled = false; },
-                );
-            }
-        });
-    });
-
     $$('.example[data-q]').forEach((btn) => {
         btn.addEventListener('click', () => {
             input.value = btn.dataset.q;
             render(search(input.value));
         });
     });
+    render(search(input.value));
 
-    /* ---------- Instalar: Android o iPhone, cuatro pasos ---------- */
-    const install = $('#instalar');
-    const range = $('#track');
-    const railFill = $('#rail-fill');
-    const tracks = Object.fromEntries($$('.steps', install).map((ol) => [ol.dataset.track, ol]));
-    const switches = $$('.switch', install);
-    const stageNames = $$('.stage-names li', install);
-    const STAGES = {
-        android: ['Descargar', 'Abrir', 'Permitir', 'Instalar'],
-        ios: ['Safari', 'Compartir', 'Añadir', 'Listo'],
-    };
-    let track = platform === 'ios' ? 'ios' : 'android';
-
-    function setStep(i) {
-        range.value = String(i);
-        $$('.step', tracks[track]).forEach((li, k) => li.classList.toggle('is-current', k === i));
-        stageNames.forEach((li, k) => li.classList.toggle('is-on', k === i));
-        railFill.style.width = `${(i / 3) * 100}%`;
-        const clause = $$('.step-clause', tracks[track])[i];
-        range.setAttribute('aria-valuetext', `${STAGES[track][i]}. ${clause ? clause.textContent : ''}`);
-    }
-
-    function setTrack(t) {
-        track = t;
-        switches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.track === t)));
-        Object.entries(tracks).forEach(([k, ol]) => ol.classList.toggle('is-active', k === t));
-        stageNames.forEach((li, k) => { li.textContent = STAGES[t][k]; });
-        setStep(0);
-    }
-
-    switches.forEach((b) => b.addEventListener('click', () => setTrack(b.dataset.track)));
-    range.addEventListener('input', () => setStep(Number(range.value)));
-    stageNames.forEach((li, k) => {
-        li.style.cursor = 'pointer';
-        li.addEventListener('click', () => setStep(k));
-    });
-    $$('[data-ios-guide]').forEach((a) => a.addEventListener('click', () => setTrack('ios')));
-    setTrack(track);
-
-    /* ---------- Pasar al móvil (QR) o compartir ---------- */
+    /* ---------- En el móvil: QR en el ordenador, compartir en el móvil ---------- */
     const dialog = $('#pass-dialog');
     const qrBox = $('#pass-qr');
     const passUrl = $('#pass-url');
@@ -530,7 +411,7 @@
         btn.addEventListener('click', async () => {
             if (touch && navigator.share) {
                 try {
-                    await navigator.share({ title: a.name, text: `${a.name}, de Snoker Studios`, url: linkFor(a) });
+                    await navigator.share({ title: a.name, text: `${a.name}, un proyecto de Snoker Studios`, url: linkFor(a) });
                 } catch { /* cancelado */ }
                 return;
             }
@@ -538,16 +419,29 @@
         });
     });
 
+    /* ---------- Copiar el email del cierre ---------- */
+    const copyMail = $('#copy-mail');
+    if (copyMail) {
+        let resetLabel;
+        copyMail.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(copyMail.dataset.mail);
+                copyMail.textContent = 'Email copiado';
+            } catch {
+                copyMail.textContent = 'No se pudo copiar';
+            }
+            clearTimeout(resetLabel);
+            resetLabel = setTimeout(() => { copyMail.textContent = 'Copiar email'; }, 2200);
+        });
+    }
+
     /* ---------- Entradas al hacer scroll ---------- */
-    if (!reduce.matches && 'IntersectionObserver' in window) {
+    if (!reduce.matches) {
         const groups = [
             '.finder-line', '.finder-answer', '.finder-examples',
-            '.catalogue-title', '.app-head', '.app-desc', '.app-actions', '.frame',
-            '.install-switch', '.install-track',
-            '.news-title', '.news-pic', '.news-word', '.news-table tr',
+            '.catalogue-title', '.app-head', '.app-desc', '.app-how', '.app-stack', '.app-actions', '.frame',
+            '.stack-head', '.stack-table tr',
             '.art-title', '.art-text', '.art-scene',
-            '.faq-title', '.faq details',
-            '.foot-title', '.foot-invite .btn', '.foot-links li', '.foot-legal',
         ];
         // Todo lo que ya ha entrado (o que se ha saltado con un enlace) aparece:
         // nada se queda escondido aunque el scroll vaya a saltos.
@@ -560,7 +454,7 @@
         let riseQueued = false;
         const reveal = () => {
             riseQueued = false;
-            const line = window.innerHeight * 0.92;
+            const line = window.innerHeight * 0.94;
             let i = 0;
             pending = pending.filter((node) => {
                 if (node.getBoundingClientRect().top > line) return true;
