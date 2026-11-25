@@ -21,6 +21,11 @@
     /* ---------- Palabras que encuentran cada proyecto: tecnologías y temas ---------- */
     const SW = ['pwa', 'service worker', 'service workers', 'service', 'worker', 'workers', 'offline', 'sin conexion'];
     const KEYS = {
+        viceplan: ['next', 'nextjs', 'next js', 'typescript', 'ts', 'react', 'firebase', 'firestore', 'auth',
+            'autenticacion', 'login', 'google', 'tiempo real', 'realtime', 'tailwind', 'shadcn', 'radix', 'zustand',
+            'dnd kit', 'drag and drop', 'arrastrar', 'kanban', 'scrum', 'agil', 'agile', 'gestion de proyectos',
+            'proyectos', 'tareas', 'tablero', 'gdd', 'videojuegos', 'burndown', 'metricas', 'equipo', 'multiusuario',
+            'seguridad', 'rgpd', 'backend', 'base de datos'],
         monet: ['react', 'vite', 'react router', 'router', 'capacitor', 'android', 'apk', 'javascript', ...SW,
             'finanzas', 'gastos', 'ingresos', 'presupuesto', 'presupuestos', 'dinero', 'ahorro', 'cuentas', 'graficos'],
         nuztracker: ['react', 'vite', 'laravel', 'php', 'sanctum', 'api', 'rest', 'backend', 'docker', 'capacitor',
@@ -32,7 +37,7 @@
         arbitrajes: ['react', 'vite', 'tailwind', 'pdf', 'pdfjs', 'pdf js', 'vitest', 'tests', 'test', 'testing',
             'firebase', 'csv', 'json', 'excel', 'javascript', ...SW, 'arbitro', 'arbitros', 'futbol'],
         remindly: ['react', 'vite', 'notificaciones', 'notificacion', 'notifications', 'push', 'lenguaje natural',
-            'javascript', ...SW, 'recordatorios', 'calendario', 'agenda'],
+            'javascript', ...SW, 'recordatorios', 'calendario', 'agenda', 'oklch', 'diseño editorial', 'tema oscuro'],
         dnd: ['react', 'vite', 'tailwind', 'supabase', 'postgresql', 'postgres', 'sql', 'base de datos', 'backend',
             'autenticacion', 'login', 'javascript', 'rol', 'dnd', 'dragones'],
         furgolero: ['react', 'vite', 'tailwind', 'capacitor', 'android', 'apk', 'vercel', 'serverless', 'functions',
@@ -46,11 +51,12 @@
     };
 
     const CAPTIONS = {
+        viceplan: 'VicePlan, el tablero de ejemplo de su página de acceso.',
         monet: 'Monet, resumen del mes con datos de ejemplo.',
         nuztracker: 'NuzTracker, portada con las reglas básicas.',
         nutriplan: 'NutriPlan, el plan de comidas de la familia.',
         arbitrajes: 'Mis Arbitrajes, el resumen de la temporada 2026/27.',
-        remindly: 'Remindly, la vista de hoy con plantillas rápidas.',
+        remindly: 'Remindly, la agenda de hoy con una tarea atrasada.',
         dnd: 'D&D Manager, tus personajes en modo local.',
         furgolero: 'Furgolero, elección de competición.',
         torino: 'Torino Tools, conversor de Word a PDF.',
@@ -73,7 +79,7 @@
     }));
     const byId = Object.fromEntries(apps.map((a) => [a.id, a]));
 
-    // Snoker Art no es una de las nueve apps, pero el buscador también lleva a su sección.
+    // Snoker Art no es una de las diez apps, pero el buscador también lleva a su sección.
     const artSection = $('#arte');
     const searchable = artSection ? [...apps, {
         id: 'arte',
@@ -157,7 +163,7 @@
         }
     }
 
-    // Portada: las nueve apps dentro del titular
+    // Portada: las diez apps dentro del titular
     const heroTitle = $('#hero-title');
     const heroLists = $$('.slot', heroTitle).map((s) => $$('img', s));
     heroLists.flat().forEach((img) => { img.style.objectPosition = img.dataset.pos || '50% 20%'; });
@@ -300,7 +306,7 @@
         answer.textContent = '';
         if (!list.length) {
             answer.append(el('p', 'finder-empty', norm(input.value)
-                ? 'Ninguno de los nueve lo usa todavía. Prueba con otra tecnología o mira la tabla de stack.'
+                ? 'Ninguno de los diez lo usa todavía. Prueba con otra tecnología o mira la tabla de stack.'
                 : 'Escribe una tecnología: React, Laravel, Supabase, Python…'));
             return;
         }
@@ -435,8 +441,8 @@
         });
     }
 
-    /* ---------- Entradas al hacer scroll ---------- */
-    if (!reduce.matches) {
+    /* ---------- Entradas al hacer scroll (en tableta y escritorio; en el móvil todo está a la vista) ---------- */
+    if (!reduce.matches && window.matchMedia('(min-width: 761px)').matches) {
         const groups = [
             '.finder-line', '.finder-answer', '.finder-examples',
             '.catalogue-title', '.app-head', '.app-desc', '.app-how', '.app-stack', '.app-actions', '.frame',
