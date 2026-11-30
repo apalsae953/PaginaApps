@@ -26,6 +26,10 @@
             'dnd kit', 'drag and drop', 'arrastrar', 'kanban', 'scrum', 'agil', 'agile', 'gestion de proyectos',
             'proyectos', 'tareas', 'tablero', 'gdd', 'videojuegos', 'burndown', 'metricas', 'equipo', 'multiusuario',
             'seguridad', 'rgpd', 'backend', 'base de datos'],
+        tizamister: ['react', 'vite', 'typescript', 'ts', 'firebase', 'firestore', 'auth',
+            'autenticacion', 'login', 'google', 'invitado', ...SW, 'sin cobertura', 'vitest', 'tests',
+            'test', 'testing', 'drag and drop', 'arrastrar', 'futbol', 'entrenador', 'entrenadores',
+            'alineacion', 'alineaciones', 'tactica', 'pizarra', 'sistemas', 'plantilla', 'exportar imagen'],
         monet: ['react', 'vite', 'react router', 'router', 'capacitor', 'android', 'apk', 'javascript', ...SW,
             'finanzas', 'gastos', 'ingresos', 'presupuesto', 'presupuestos', 'dinero', 'ahorro', 'cuentas', 'graficos'],
         nuztracker: ['react', 'vite', 'laravel', 'php', 'sanctum', 'api', 'rest', 'backend', 'docker', 'capacitor',
@@ -52,6 +56,7 @@
 
     const CAPTIONS = {
         viceplan: 'VicePlan, el tablero de ejemplo de su página de acceso.',
+        tizamister: 'TizaMister, una alineación 4-2-3-1 de su portada.',
         monet: 'Monet, resumen del mes con datos de ejemplo.',
         nuztracker: 'NuzTracker, portada con las reglas básicas.',
         nutriplan: 'NutriPlan, el plan de comidas de la familia.',
@@ -79,7 +84,7 @@
     }));
     const byId = Object.fromEntries(apps.map((a) => [a.id, a]));
 
-    // Snoker Art no es una de las diez apps, pero el buscador también lleva a su sección.
+    // Snoker Art no es una de las once apps, pero el buscador también lleva a su sección.
     const artSection = $('#arte');
     const searchable = artSection ? [...apps, {
         id: 'arte',
@@ -163,7 +168,7 @@
         }
     }
 
-    // Portada: las diez apps dentro del titular
+    // Portada: las once apps dentro del titular
     const heroTitle = $('#hero-title');
     const heroLists = $$('.slot', heroTitle).map((s) => $$('img', s));
     heroLists.flat().forEach((img) => { img.style.objectPosition = img.dataset.pos || '50% 20%'; });
@@ -306,7 +311,7 @@
         answer.textContent = '';
         if (!list.length) {
             answer.append(el('p', 'finder-empty', norm(input.value)
-                ? 'Ninguno de los diez lo usa todavía. Prueba con otra tecnología o mira la tabla de stack.'
+                ? 'Ninguno de los once lo usa todavía. Prueba con otra tecnología o mira la tabla de stack.'
                 : 'Escribe una tecnología: React, Laravel, Supabase, Python…'));
             return;
         }
